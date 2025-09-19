@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Children's Rights – Student Slideshow</title>
+<style>
+  :root{
+    --bg:#f5fafc;
+    --ink:#0b2b33;
+    --accent:#1aa3b8;
+    --accent-2:#49c070;
+    --muted:#e6f2f5;
+  }
+  html,body{height:100%;}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,Apple Color Emoji,Segoe UI Emoji;
+    color:var(--ink); background:var(--bg);
+    display:flex; flex-direction:column; gap:0; align-items:stretch;
+  }
+  header{
+    position:sticky; top:0; z-index:10; backdrop-filter:saturate(150%) blur(6px);
+    background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
+    border-bottom:1px solid #dbe9ee; padding:.6rem 1rem; display:flex; align-items:center; justify-content:space-between;
+  }
+  header h1{ font-size:clamp(1rem, 2.2vw + .6rem, 1.6rem); margin:0; }
+  .controls{
+    display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;
+  }
+  button{
+    appearance:none; border:0; border-radius:999px; padding:.65rem .95rem; font-weight:700; cursor:pointer;
+    background:var(--ink); color:white; box-shadow:0 6px 18px rgba(0,0,0,.12);
+  }
+  button.secondary{ background:white; color:var(--ink); border:1px solid #cfe3ea; }
+  button:disabled{ opacity:.45; cursor:not-allowed; }
+
+  /* Stage */
+  .stage{
+    width:min(715px, 96vw); aspect-ratio:16/9; margin:1rem auto 0; position:relative; border-radius:18px; overflow:hidden; box-shadow:0 14px 40px rgba(5,42,52,.15);
+    background:#cfe9f7;
+  }
+  .slide{ position:absolute; inset:0; display:grid; grid-template-rows:1fr auto; opacity:0; transform:scale(.98); transition:opacity .5s ease, transform .5s ease; }
+  .slide.active{ opacity:1; transform:scale(1); }
+  .slide img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .caption{
+    background:linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.75));
+    padding:.75rem 1rem; display:flex; gap:.75rem; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  }
+  .caption p{ margin:.2rem 0; font-size:clamp(.9rem, 1vw + .5rem, 1.05rem); }
+  .mini{ font-size:.9rem; opacity:.9; }
+
+  /* Progress */
+  .progress{ width:min(715px,96vw); margin:.75rem auto 1rem; display:flex; justify-content:center; gap:.4rem; flex-wrap:wrap; }
+  .dot{ width:12px; height:12px; border-radius:999px; background:#cbdde3; cursor:pointer; border:1px solid #9fc3cf; }
+  .dot.active{ background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px rgba(26,163,184,.15); }
+
+  /* Help strip */
+  .help{ width:min(715px,96vw); margin:0 auto 1.2rem; background:var(--muted); border:1px dashed #c7dfe6; color:#0b3a44; border-radius:14px; padding:.75rem 1rem; font-size:.95rem; }
+  .help kbd{ background:white; border:1px solid #b7d6de; padding:.1rem .35rem; border-radius:6px; box-shadow:inset 0 1px 0 rgba(255,255,255,.8); }
+
+  footer{ width:min(715px,96vw); margin:0 auto 1.2rem; text-align:center; color:#456; font-size:.9rem; }
+
+  /* Mobile tweaks */
+  @media (max-width:560px){
+    .caption{ padding:.5rem .75rem; }
+    button{ padding:.55rem .85rem; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Understanding Children's Rights</h1>
+    <div class="controls">
+      <button id="prev" class="secondary" aria-label="Previous slide">◀ Prev</button>
+      <button id="next" aria-label="Next slide">Next ▶</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-live="polite" aria-atomic="true">
+      <!-- Slides injected by JS for clean structure -->
+    </section>
+
+    <div class="progress" id="progress" aria-label="Slide progress" role="tablist"></div>
+
+    <div class="help" aria-live="polite">
+      Understanding Children's Rights
+    </div>
+  </main>
+
+  <footer>
+    © 1st Junior High School of Pylea. Educational use.
+  </footer>
+
+<script>
+  // Configure your slides here. Place the PNG files next to this HTML file.
+  const slides = [
+    { img: '0.png',  alt: 'Children around the world holding the Earth',  note: "Welcome! Today we learn about children's rights." },
+    { img: '1.png',  alt: 'Children\'s rights cover',                       note: 'Children have rights: to grow, to learn, and to be protected.' },
+    { img: '2.png',  alt: 'Understanding children\'s rights',              note: 'A right is something you are allowed to have or do.' },
+    { img: '3.png',  alt: 'Right to grow and be healthy',                   note: 'Right to health: food, clean water, a safe home and medical care.' },
+    { img: '4.png',  alt: 'Right to learn and get an education',            note: 'Right to education: all children should go to school and learn.' },
+    { img: '5.png',  alt: 'Right to be protected from violence',            note: 'Right to protection: adults must keep children safe from harm.' },
+    { img: '6.png',  alt: 'Right to be heard',                              note: 'Right to be heard: your ideas and feelings matter.' },
+    { img: '7.png',  alt: 'Role of parents and families',                   note: 'Families help protect and support children every day.' },
+    { img: '8.png',  alt: 'Role of schools and communities',                note: 'Schools and communities must be safe and welcoming for all.' },
+    { img: '9.png',  alt: 'Conclusion: protecting the future',              note: 'Together we can protect children\'s rights.' },
+    { img: '10.png', alt: 'Thank you screen with happy children and adults',note: 'Thank you! What right is most important to you and why?' },
+  ];
+
+  const stage = document.getElementById('stage');
+  const progress = document.getElementById('progress');
+
+  function createSlide(s){
+    const el = document.createElement('article');
+    el.className = 'slide';
+    el.innerHTML = `
+      <img src="${s.img}" alt="${s.alt}">
+      <div class="caption">
+        <p><strong>Key idea:</strong> ${s.note}</p>
+        <p class="mini">Words: <em>right</em>, <em>protect</em>, <em>safe</em>, <em>education</em>.</p>
+      </div>
+    `;
+    return el;
+  }
+
+  // Insert slides
+  slides.forEach(s => stage.appendChild(createSlide(s)));
+
+  // Build progress dots
+  slides.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='dot'; d.setAttribute('role','tab'); d.setAttribute('aria-label',`Go to slide ${i+1}`);
+    d.addEventListener('click',()=>go(i));
+    progress.appendChild(d);
+  });
+
+  let i = 0, startX = 0;
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+
+  function render(){
+    const all = [...stage.children];
+    all.forEach((el,idx)=>{
+      el.classList.toggle('active', idx===i);
+      el.setAttribute('aria-hidden', idx===i ? 'false':'true');
+    });
+    const dots = [...progress.children];
+    dots.forEach((d,idx)=>d.classList.toggle('active', idx===i));
+    prevBtn.disabled = i===0; nextBtn.disabled = i===slides.length-1;
+    document.title = `Children's Rights – Slide ${i+1}/${slides.length}`;
+  }
+
+  function go(n){ i = Math.max(0, Math.min(slides.length-1, n)); render(); }
+  function next(){ go(i+1); }
+  function prev(){ go(i-1); }
+
+  // Buttons, keys, and swipe
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowRight') next();
+    if(e.key==='ArrowLeft')  prev();
+  });
+  stage.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 40){ dx<0 ? next() : prev(); }
+  });
+
+  // Preload images for smoother slides
+  slides.forEach(s=>{ const im=new Image(); im.src=s.img; });
+
+  render();
+</script>
+</body>
+</html>
